@@ -14,3 +14,37 @@ git-update.sh.debot
 
 # Local plans.
 .plan/
+PLAN.md
+implplan.md
+NOTES.md
+TODO.md
+WIP.md
+
+# Local agent files.
+CLAUDE.local.md
+CODEX.local.md
+.research_files/
+.agent_notes/
+.agent_knowledge/
+
+# Local environment and editor files.
+.env
+.env.local
+.env.*
+!.env.example
+.venv/
+.vscode/
+.idea/
+.editorconfig
+.envrc
+.tool-versions
+.python-version
+.nvmrc
+pyrightconfig.json
+
+# Local test and profiling output.
+coverage.txt
+coverage.out
+profile.out
+.cover/
+htmlcov/
