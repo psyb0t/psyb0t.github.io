@@ -13,6 +13,12 @@
       "description": "Self-hosted AI services by Ciprian Mandache (psyb0t) that run models on your own hardware and expose them over APIs instead of a paid cloud service.",
       "intro": "These are AI services I run on my own hardware instead of paying a provider per call, plus the chat apps and base images around them. Most ship as a Docker image with an HTTP API, and many also serve MCP so agents can call them as tools."
     },
+    "Media processing": {
+      "slug": "media-processing",
+      "title": "Media processing",
+      "description": "Media processing tools by Ciprian Mandache (psyb0t) for subtitles, video and audio: caption styling and burning, a video API, an audio API, and ffmpeg and sox over SSH.",
+      "intro": "These tools work on media files directly: styling and burning subtitles into video, trimming, joining and transcoding video, separating, mastering and analyzing audio, and running ffmpeg, sox and ImageMagick over SSH. Most of the work is plain, repeatable processing, with models only where a task needs one."
+    },
     "Browser and device automation": {
       "slug": "browser-automation",
       "title": "Browser and device automation",
