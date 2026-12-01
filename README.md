@@ -8,6 +8,8 @@ A GitHub Action rebuilds and deploys it on every push, four times a day, and whe
 
 Each category also gets its own page under `/projects/<slug>/`, with a title, description and intro from [`pages.json`](pages.json), and `/projects/` lists them all. Every project sits on exactly one of those pages. The home page shows the first five of each category and links to the rest. A category with no entry in `pages.json` gets no page, and the build logs a warning instead of failing.
 
+My MetaTrader indicators, expert advisors and MQL libraries are on the MQL5 Market and CodeBase, not GitHub, so the API can't list them. They get their own section under `/metatrader/`, built from [`metatrader/products.json`](metatrader/products.json) and the WebP screenshots in [`metatrader/img/`](metatrader/img/): one overview page and one page per product, with its MQL5 links, video tutorials, screenshots and guides. Add a product by adding its entry there and its screenshots under `metatrader/img/<slug>/`. The build refuses a missing screenshot or a description that doesn't fit the snippet length.
+
 Besides the pages, the build writes a `sitemap.xml` that points at these pages and at the sitemap of every project docs site under psyb0t.github.io, so one sitemap submission covers all of them. It also writes an `llms.txt` that lists every project with its docs site and that site's own `llms.txt`, for LLMs and agents. And it copies whatever is in [`static/`](static/), which is the stylesheet, the shared analytics script and the IndexNow key. Every page carries the Google Analytics tag, which is also how Search Console verifies the site.
 
 ## Preview locally

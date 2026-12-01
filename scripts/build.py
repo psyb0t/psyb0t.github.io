@@ -26,7 +26,7 @@ import sys
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -66,6 +66,14 @@ SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 # has its own page, then links to it.
 PROJECTS_DIR = "projects"
 HOME_ROWS = 5
+
+# MetaTrader products live on MQL5, not GitHub, so they come from this repo's
+# own data file and images instead of the GitHub API.
+MT_DIR = "metatrader"
+MT_IMG_DIR = "img"
+MT_CONFIG = ROOT / MT_DIR / "products.json"
+MT_IMAGES = ROOT / MT_DIR / MT_IMG_DIR
+MT_URL = f"{SITE_URL}{MT_DIR}/"
 DESCRIPTION_MIN = 50
 DESCRIPTION_MAX = 170
 
@@ -105,6 +113,7 @@ class ListPage:
     description: str
     intro: str
     repos: list[Any]
+    see_also: list[tuple[str, str]] = field(default_factory=list)
 
     @property
     def url(self) -> str:
@@ -208,7 +217,7 @@ def plan_pages(categories: list[Any], config: dict[str, Any]) -> Pages:
     category without an entry in pages.json is skipped with a warning, so a new
     category in the profile repo never breaks the scheduled build."""
     min_repos = int(config.get("min_repos", 1))
-    category_config: dict[str, dict[str, str]] = config.get("categories", {})
+    category_config: dict[str, dict[str, Any]] = config.get("categories", {})
     by_title: dict[str, ListPage] = {}
     for category in categories:
         entry = category_config.get(category.title)
@@ -223,6 +232,7 @@ def plan_pages(categories: list[Any], config: dict[str, Any]) -> Pages:
             description=entry["description"],
             intro=entry["intro"],
             repos=category.repos,
+            see_also=[(str(pair[0]), str(pair[1])) for pair in entry.get("see_also", [])],
         )
 
     pages = Pages(categories=by_title)
@@ -475,6 +485,7 @@ def render_page(
     posts: list[Post],
     built: dt.datetime,
     pages: Pages = NO_PAGES,
+    mt: MetaTrader | None = None,
 ) -> str:
     projects = sum(len(c.repos) for c in categories)
     stars = sum(r.stars for c in categories for r in c.repos)
@@ -489,6 +500,7 @@ def render_page(
         "category_nav": nav,
         "category_sections": sections,
         "posts": render_posts(posts),
+        "metatrader": render_home_metatrader(mt),
         "built": built.strftime("%Y-%m-%d %H:%M UTC"),
         "built_iso": built.isoformat(),
     }
@@ -528,6 +540,7 @@ def list_values(
     json_ld_text: str,
     trail: list[tuple[str, str]],
     built: dt.datetime,
+    byline: str = "",
 ) -> dict[str, str]:
     return {
         "title_tag": esc(f"{title} by {BYLINE}"),
@@ -536,7 +549,7 @@ def list_values(
         "canonical": esc(url),
         "json_ld": json_ld_text,
         "breadcrumb": render_breadcrumb(trail),
-        "byline": f'Open source projects by <a href="{SITE_URL}">{esc(BYLINE)}</a>.',
+        "byline": byline or f'Open source projects by <a href="{SITE_URL}">{esc(BYLINE)}</a>.',
         "built": built.strftime("%Y-%m-%d %H:%M UTC"),
         "built_iso": built.isoformat(),
     }
@@ -551,7 +564,10 @@ def render_list_page(page: ListPage, pages: Pages, extras: dict[str, Extras], bu
     )
     values = list_values(page.title, page.description, page.url, list_json_ld(page, trail), trail, built)
     values |= {
-        "intro": f"<p>{esc(page.intro)}</p>",
+        "intro": f"<p>{esc(page.intro)}</p>"
+        + "".join(
+            f'<p class="more">See also: <a href="{esc(u)}">{esc(label)}</a></p>' for label, u in page.see_also
+        ),
         "body": body,
         "related": render_related(pages, page.slug),
     }
@@ -587,9 +603,374 @@ def render_projects_index(pages: Pages, built: dt.datetime) -> str:
     return fill(LIST_TEMPLATE, values)
 
 
-def render_sitemaps(doc_sitemaps: list[str], built: dt.datetime, pages: Pages = NO_PAGES) -> tuple[str, str]:
+@dataclass
+class Product:
+    """One MetaTrader product page under /metatrader/<slug>/."""
+
+    slug: str
+    name: str
+    channel: str
+    kind: str
+    price: str
+    links: list[tuple[str, str]]
+    description: str
+    summary: str
+    lead: str
+    features: list[tuple[str, str]]
+    included: str
+    steps: list[str]
+    notes: list[str]
+    guides: list[tuple[str, str]]
+    videos: list[tuple[str, str]]
+    shorts: list[tuple[str, str]]
+    screenshots: list[tuple[str, str]]
+
+    @property
+    def url(self) -> str:
+        return f"{MT_URL}{self.slug}/"
+
+    @property
+    def platforms(self) -> str:
+        return " and ".join(label for label, _ in self.links)
+
+
+@dataclass
+class Tool:
+    name: str
+    url: str
+    text: str
+    video: tuple[str, str] | None
+
+
+@dataclass
+class MetaTrader:
+    """The /metatrader/ section: products sold or shared on MQL5, not GitHub repos."""
+
+    title: str
+    description: str
+    intro: str
+    channel: str
+    profile: str
+    sections: list[dict[str, Any]]
+    products: list[Product]
+    tools: list[Tool]
+
+
+def webp_size(path: Path) -> tuple[int, int]:
+    """Width and height from a WebP header, so every <img> reserves its space."""
+    data = path.read_bytes()[:30]
+    if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        raise BuildError(f"{path.name} is not a WebP file")
+    chunk = data[12:16]
+    if chunk == b"VP8 ":
+        return int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF
+    if chunk == b"VP8L":
+        bits = int.from_bytes(data[21:25], "little")
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    if chunk == b"VP8X":
+        return int.from_bytes(data[24:27], "little") + 1, int.from_bytes(data[27:30], "little") + 1
+    raise BuildError(f"{path.name} has an unknown WebP chunk {chunk!r}")
+
+
+def load_metatrader(path: Path = MT_CONFIG, images: Path = MT_IMAGES) -> MetaTrader:
+    try:
+        raw: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as err:
+        raise BuildError(f"read {path.name}") from err
+    pairs = ("links", "features", "guides", "videos", "shorts", "screenshots")
+    products = [
+        Product(**{k: [tuple(x) for x in v] if k in pairs else v for k, v in entry.items()})  # type: ignore[arg-type]
+        for entry in raw["products"]
+    ]
+    tools = [
+        Tool(t["name"], t["url"], t["text"], tuple(t["video"]) if t["video"] else None) for t in raw["tools"]
+    ]
+    metatrader = MetaTrader(
+        title=raw["title"],
+        description=raw["description"],
+        intro=raw["intro"],
+        channel=raw["channel"],
+        profile=raw["profile"],
+        sections=raw["sections"],
+        products=products,
+        tools=tools,
+    )
+    check_page_text(MT_DIR, metatrader.description)
+    slugs = [p.slug for p in products]
+    if len(slugs) != len(set(slugs)):
+        raise BuildError(f"duplicate product slugs in {path.name}: {sorted(slugs)}")
+    channels = {k for s in metatrader.sections for k in s["kinds"]}
+    for product in products:
+        check_page_text(product.slug, product.description)
+        if product.channel not in channels:
+            raise BuildError(f"{product.slug}: no section lists channel {product.channel}")
+        if not product.links:
+            raise BuildError(f"{product.slug}: no MQL5 links")
+        for file, _ in product.screenshots:
+            if not (images / product.slug / file).is_file():
+                raise BuildError(f"{product.slug}: missing screenshot {file}")
+    return metatrader
+
+
+LAZY = 'loading="lazy" decoding="async"'
+
+
+def youtube_watch(video_id: str) -> str:
+    return f"https://www.youtube.com/watch?v={video_id}"
+
+
+def youtube_thumb(video_id: str) -> str:
+    return f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
+
+
+def image_url(product: Product, file: str) -> str:
+    return f"/{MT_DIR}/{MT_IMG_DIR}/{product.slug}/{file}"
+
+
+def render_img(product: Product, file: str, alt: str, images: Path, lazy: bool = True) -> str:
+    width, height = webp_size(images / product.slug / file)
+    loading = ' loading="lazy"' if lazy else ""
+    return (
+        f'<img src="{esc(image_url(product, file))}" alt="{esc(alt)}" width="{width}" height="{height}"'
+        f'{loading} decoding="async">'
+    )
+
+
+def render_store_links(product: Product) -> str:
+    where = "MQL5 Market" if product.channel == "market" else "MQL5 CodeBase"
+    return "".join(
+        f'<li><a href="{esc(url)}" aria-label="{esc(product.name)} for {esc(label)} on the {where}">'
+        f"{esc(label)} on the {where}</a></li>"
+        for label, url in product.links
+    )
+
+
+def render_chips(product: Product) -> str:
+    chips = [product.kind, product.price, product.platforms]
+    return "".join(f"<span>{esc(c)}</span>" for c in chips)
+
+
+def render_video_thumbs(videos: list[tuple[str, str]], css: str) -> str:
+    return "".join(
+        f'<li><a href="{esc(youtube_watch(vid))}">'
+        f'<img src="{esc(youtube_thumb(vid))}" alt="" width="480" height="360" {LAZY}>'
+        f"<span>{esc(title)}</span></a></li>"
+        for vid, title in videos
+    ).join((f'<ul class="{css}">', "</ul>"))
+
+
+def render_product_card(product: Product, images: Path) -> str:
+    shot = (
+        f'<a class="shot" href="{esc(product.url)}" tabindex="-1" aria-hidden="true">'
+        + render_img(product, *product.screenshots[0], images)
+        + "</a>"
+        if product.screenshots
+        else ""
+    )
+    return (
+        '<article class="card product">'
+        + shot
+        + f'<h3><a href="{esc(product.url)}">{esc(product.name)}</a></h3>'
+        f'<p class="chips">{render_chips(product)}</p>'
+        f"<p>{esc(product.summary)}</p>"
+        f'<div class="meta"><span class="links">'
+        + render_links([*product.links, ("Details", product.url)], product.name)
+        + "</span></div></article>"
+    )
+
+
+def software_json(product: Product, images: Path) -> dict[str, Any]:
+    item: dict[str, Any] = {
+        "@type": "SoftwareApplication",
+        "@id": f"{product.url}#app",
+        "name": product.name,
+        "url": product.url,
+        "description": product.summary,
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": product.platforms.replace("MT", "MetaTrader "),
+        "author": {"@id": PERSON_ID},
+        "sameAs": [url for _, url in product.links],
+    }
+    if product.screenshots:
+        item["screenshot"] = [
+            f"{SITE_URL.rstrip('/')}{image_url(product, f)}" for f, _ in product.screenshots
+        ]
+    if product.price == "Free":
+        item["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    return item
+
+
+def render_metatrader_index(mt: MetaTrader, built: dt.datetime, images: Path = MT_IMAGES) -> str:
+    trail = [(BYLINE, SITE_URL), ("MetaTrader", MT_URL)]
+    sections = []
+    for section in mt.sections:
+        products = [p for p in mt.products if p.channel in section["kinds"]]
+        if products:
+            cards = "".join(render_product_card(p, images) for p in products)
+            sections.append(
+                f'<section id="{esc(section["id"])}"><h2>{esc(section["title"])}</h2>'
+                f'<div class="cards">{cards}</div></section>'
+            )
+    tools = "".join(
+        f'<li><div class="row-head"><a class="name" href="{esc(t.url)}">{esc(t.name)}</a></div>'
+        f"<p>{esc(t.text)}</p>"
+        + (
+            f'<div class="links"><a href="{esc(t.url)}">Repo</a> '
+            f'<a href="{esc(youtube_watch(t.video[0]))}">Video: {esc(t.video[1])}</a></div>'
+            if t.video
+            else f'<div class="links"><a href="{esc(t.url)}">Repo</a></div>'
+        )
+        + "</li>"
+        for t in mt.tools
+    )
+    body = (
+        "".join(sections)
+        + '<section id="tools"><h2>Open source tools for MetaTrader</h2>'
+        + f'<ul class="rows">{tools}</ul></section>'
+        + '<section id="more"><h2>More</h2><ul class="links">'
+        + f'<li><a href="{esc(mt.channel)}">Video tutorials on YouTube</a></li>'
+        + f'<li><a href="{esc(mt.profile)}">My MQL5 profile</a></li>'
+        + f'<li><a href="{PROJECTS_URL}trading/">Trading APIs and tools</a></li></ul></section>'
+    )
+    collection = {
+        "@type": "CollectionPage",
+        "@id": f"{MT_URL}#page",
+        "url": MT_URL,
+        "name": f"{mt.title} by {BYLINE}",
+        "description": mt.description,
+        "isPartOf": {"@id": WEBSITE_ID},
+        "author": {"@id": PERSON_ID},
+        "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": len(mt.products),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i, "item": software_json(p, images)}
+                for i, p in enumerate(mt.products, start=1)
+            ],
+        },
+    }
+    values = list_values(
+        mt.title,
+        mt.description,
+        MT_URL,
+        dump_json_ld([*person_and_site(), collection, breadcrumbs(trail)]),
+        trail,
+        built,
+        byline=f'MetaTrader 5 and MetaTrader 4 tools by <a href="{SITE_URL}">{esc(BYLINE)}</a>.',
+    )
+    values |= {"intro": f"<p>{esc(mt.intro)}</p>", "body": body, "related": ""}
+    return fill(LIST_TEMPLATE, values)
+
+
+def render_product_page(
+    mt: MetaTrader, product: Product, built: dt.datetime, images: Path = MT_IMAGES
+) -> str:
+    trail = [(BYLINE, SITE_URL), ("MetaTrader", MT_URL), (product.name, product.url)]
+    parts = [
+        f'<p class="chips">{render_chips(product)}</p>',
+        f'<ul class="links get">{render_store_links(product)}</ul>',
+        f"<p>{esc(product.lead)}</p>",
+    ]
+    if product.videos:
+        vid, title = product.videos[0]
+        parts.append(
+            '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/'
+            f'{esc(vid)}" title="{esc(title)}" loading="lazy" allowfullscreen '
+            'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe></div>'
+        )
+    parts.append(
+        '<h2>What it does</h2><ul class="features">'
+        + "".join(f"<li><strong>{esc(t)}.</strong> {esc(d)}</li>" for t, d in product.features)
+        + "</ul>"
+    )
+    if product.included:
+        parts.append(f"<h3>Indicators</h3><p>{esc(product.included)}</p>")
+    if product.screenshots:
+        parts.append(
+            '<h2>Screenshots</h2><div class="gallery">'
+            + "".join(
+                f'<figure><a href="{esc(image_url(product, f))}">{render_img(product, f, alt, images)}</a>'
+                f"<figcaption>{esc(alt)}</figcaption></figure>"
+                for f, alt in product.screenshots
+            )
+            + "</div>"
+        )
+    if len(product.videos) > 1:
+        parts.append("<h2>More videos</h2>" + render_video_thumbs(product.videos[1:], "videos"))
+    if product.shorts:
+        parts.append("<h2>Shorts</h2>" + render_video_thumbs(product.shorts, "videos shorts"))
+    if product.steps:
+        parts.append(
+            "<h2>Getting started</h2><ol>" + "".join(f"<li>{esc(s)}</li>" for s in product.steps) + "</ol>"
+        )
+    if product.notes:
+        parts.append(
+            "<h2>Good to know</h2><ul>" + "".join(f"<li>{esc(n)}</li>" for n in product.notes) + "</ul>"
+        )
+    if product.guides:
+        parts.append(
+            "<h2>Guides</h2><ul>"
+            + "".join(
+                f'<li><a href="{esc(u)}">{esc(label)}</a> on my MQL5 blog</li>' for label, u in product.guides
+            )
+            + "</ul>"
+        )
+    others = "".join(
+        f'<li><a href="{esc(p.url)}">{esc(p.name)}</a></li>' for p in mt.products if p.slug != product.slug
+    )
+    related = (
+        '<section id="related"><h2>More MetaTrader tools</h2>'
+        f'<ul class="category-nav">{others}</ul>'
+        f'<p><a href="{MT_URL}">All MetaTrader tools</a></p></section>'
+    )
+    page = {
+        "@type": "WebPage",
+        "@id": f"{product.url}#page",
+        "url": product.url,
+        "name": f"{product.name} by {BYLINE}",
+        "description": product.description,
+        "isPartOf": {"@id": WEBSITE_ID},
+        "mainEntity": {"@id": f"{product.url}#app"},
+    }
+    values = list_values(
+        product.name,
+        product.description,
+        product.url,
+        dump_json_ld([*person_and_site(), page, software_json(product, images), breadcrumbs(trail)]),
+        trail,
+        built,
+        byline=(
+            f"{esc(product.kind)} for {esc(product.platforms.replace('MT', 'MetaTrader '))} by "
+            f'<a href="{SITE_URL}">{esc(BYLINE)}</a>.'
+        ),
+    )
+    values |= {"intro": "", "body": "".join(parts), "related": related}
+    return fill(LIST_TEMPLATE, values)
+
+
+def render_home_metatrader(mt: MetaTrader | None) -> str:
+    if mt is None:
+        return ""
+    items = "".join(
+        f'<li><a href="{esc(p.url)}">{esc(p.name)}</a> <span class="count">{esc(p.price.lower())}</span></li>'
+        for p in mt.products
+        if p.channel == "market"
+    )
+    return (
+        f'<section id="metatrader"><h2><a href="{MT_URL}">MetaTrader indicators and expert advisors</a></h2>'
+        "<p>Not on GitHub: my MetaTrader 5 and MetaTrader 4 tools are on the MQL5 Market and CodeBase. "
+        f'Screenshots, videos and links for each are on the <a href="{MT_URL}">MetaTrader page</a>.</p>'
+        f'<ul class="category-nav">{items}</ul></section>'
+    )
+
+
+def render_sitemaps(
+    doc_sitemaps: list[str], built: dt.datetime, pages: Pages = NO_PAGES, mt: MetaTrader | None = None
+) -> tuple[str, str]:
     lastmod = built.date().isoformat()
     urls = [SITE_URL, *([PROJECTS_URL] if pages.all() else []), *(p.url for p in pages.all())]
+    if mt is not None:
+        urls += [MT_URL, *(p.url for p in mt.products)]
     root = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<urlset xmlns="{SITEMAP_NS}">\n'
@@ -612,6 +993,7 @@ def render_llms(
     posts: list[Post],
     doc_llms: list[str],
     pages: Pages = NO_PAGES,
+    mt: MetaTrader | None = None,
 ) -> str:
     """The llms.txt index: who I am, where to find me, and every project by category."""
     have_llms = set(doc_llms)
@@ -635,6 +1017,11 @@ def render_llms(
     if pages.all():
         lines += ["", "## Project pages", ""]
         lines += [f"- [{p.title}]({p.url}): {p.description}" for p in pages.all()]
+    if mt is not None:
+        lines += ["", "## MetaTrader products", "", f"{mt.intro} Overview: {MT_URL}", ""]
+        for p in mt.products:
+            stores = ", ".join(f"{label}: {url}" for label, url in p.links)
+            lines.append(f"- [{p.name}]({p.url}): {p.price} {p.kind.lower()}. {p.summary} {stores}.")
     for category in categories:
         lines += ["", f"## {category.title}", ""]
         for repo in category.repos:
@@ -663,6 +1050,7 @@ def build(update: ModuleType, out: Path) -> None:
         raise BuildError("read repos from the GitHub API") from err
     top = update.top_repos(repos)
     pages = plan_pages(categories, load_pages_config())
+    mt = load_metatrader()
     posts = fetch_posts()
     listed = {r.name for c in categories for r in c.repos}
     doc_sites = sorted(n for n, e in extras.items() if e.has_pages and n in listed)
@@ -670,8 +1058,8 @@ def build(update: ModuleType, out: Path) -> None:
     doc_llms = live_doc_files(doc_sites, LLMS_TXT)
     built = dt.datetime.now(dt.UTC).replace(microsecond=0)
 
-    page = render_page(top, categories, extras, posts, built, pages)
-    index, root = render_sitemaps(doc_sitemaps, built, pages)
+    page = render_page(top, categories, extras, posts, built, pages, mt)
+    index, root = render_sitemaps(doc_sitemaps, built, pages, mt)
 
     if out.exists():
         shutil.rmtree(out)
@@ -680,7 +1068,7 @@ def build(update: ModuleType, out: Path) -> None:
     (out / SITEMAP_INDEX).write_text(index, encoding="utf-8")
     (out / SITEMAP_ROOT).write_text(root, encoding="utf-8")
     (out / "robots.txt").write_text(robots_txt(), encoding="utf-8")
-    (out / LLMS_TXT).write_text(render_llms(categories, extras, posts, doc_llms, pages), encoding="utf-8")
+    (out / LLMS_TXT).write_text(render_llms(categories, extras, posts, doc_llms, pages, mt), encoding="utf-8")
     projects = out / PROJECTS_DIR
     projects.mkdir()
     (projects / "index.html").write_text(render_projects_index(pages, built), encoding="utf-8")
@@ -689,6 +1077,15 @@ def build(update: ModuleType, out: Path) -> None:
         (projects / list_page.slug / "index.html").write_text(
             render_list_page(list_page, pages, extras, built), encoding="utf-8"
         )
+    mt_out = out / MT_DIR
+    mt_out.mkdir()
+    (mt_out / "index.html").write_text(render_metatrader_index(mt, built), encoding="utf-8")
+    for product in mt.products:
+        (mt_out / product.slug).mkdir()
+        (mt_out / product.slug / "index.html").write_text(
+            render_product_page(mt, product, built), encoding="utf-8"
+        )
+    shutil.copytree(MT_IMAGES, mt_out / MT_IMG_DIR)
     for path in STATIC_DIR.iterdir():
         if not path.name.endswith(TEMPLATE_SUFFIX):
             shutil.copy2(path, out / path.name)
@@ -700,6 +1097,7 @@ def build(update: ModuleType, out: Path) -> None:
             "top": len(top),
             "pages": len(pages.all()),
             "posts": len(posts),
+            "products": len(mt.products),
             "doc_sitemaps": len(doc_sitemaps),
             "doc_llms": len(doc_llms),
         },

@@ -29,7 +29,13 @@
       "slug": "trading",
       "title": "Trading APIs and tools",
       "description": "Open source trading tools by Ciprian Mandache (psyb0t): HTTP and MCP APIs for brokers and trading platforms, market data analysis and build tools.",
-      "intro": "This is the trading infrastructure I run: HTTP and MCP APIs in front of brokers and trading platforms, services that analyze market data, and tools for building trading code."
+      "intro": "This is the trading infrastructure I run: HTTP and MCP APIs in front of brokers and trading platforms, services that analyze market data, and tools for building trading code.",
+      "see_also": [
+        [
+          "MetaTrader indicators and expert advisors on the MQL5 Market",
+          "https://psyb0t.github.io/metatrader/"
+        ]
+      ]
     },
     "Code generation": {
       "slug": "code-generation",

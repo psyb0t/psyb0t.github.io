@@ -383,3 +383,117 @@ def test_placeholders_with_digits_are_filled():
 
     assert "<h1>Trading page</h1>" in html
     assert "{{" not in html
+
+
+def graph_of(html: str) -> list[dict]:
+    blob = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    assert blob
+    return json.loads(blob.group(1))["@graph"]
+
+
+def test_webp_size_reads_each_header_kind(tmp_path):
+    lossy = b"RIFF\0\0\0\0WEBPVP8 " + b"\0" * 10 + (1280).to_bytes(2, "little") + (706).to_bytes(2, "little")
+    lossless = b"RIFF\0\0\0\0WEBPVP8L\0\0\0\0\x2f" + ((749) | (499 << 14)).to_bytes(4, "little") + b"\0" * 5
+    extended = (
+        b"RIFF\0\0\0\0WEBPVP8X" + b"\0" * 8 + (1279).to_bytes(3, "little") + (719).to_bytes(3, "little")
+    )
+    for name, data, size in [
+        ("a", lossy, (1280, 706)),
+        ("b", lossless, (750, 500)),
+        ("c", extended, (1280, 720)),
+    ]:
+        path = tmp_path / f"{name}.webp"
+        path.write_bytes(data)
+        assert build.webp_size(path) == size
+    bad = tmp_path / "bad.webp"
+    bad.write_bytes(b"\x89PNG" + b"\0" * 30)
+    with pytest.raises(build.BuildError):
+        build.webp_size(bad)
+
+
+def test_the_shipped_metatrader_data_loads_with_every_screenshot():
+    mt = build.load_metatrader()
+
+    assert mt.products
+    for product in mt.products:
+        assert product.links
+        for file, alt in product.screenshots:
+            assert alt
+            assert build.webp_size(build.MT_IMAGES / product.slug / file)[0] <= 1280
+
+
+def test_metatrader_data_with_a_missing_screenshot_or_short_description_fails(tmp_path):
+    raw = json.loads(build.MT_CONFIG.read_text(encoding="utf-8"))
+    raw["products"] = raw["products"][:1]
+    path = tmp_path / "products.json"
+
+    raw["products"][0]["screenshots"] = [["nope.webp", "gone"]]
+    path.write_text(json.dumps(raw))
+    with pytest.raises(build.BuildError, match="missing screenshot"):
+        build.load_metatrader(path)
+
+    raw["products"][0]["screenshots"] = []
+    raw["products"][0]["description"] = "too short"
+    path.write_text(json.dumps(raw))
+    with pytest.raises(build.BuildError, match="description"):
+        build.load_metatrader(path)
+
+
+def test_a_product_page_has_its_store_links_video_gallery_and_software_json_ld():
+    mt = build.load_metatrader()
+    product = next(p for p in mt.products if p.videos and p.shorts and p.screenshots)
+
+    html = build.render_product_page(mt, product, BUILT)
+
+    assert html.count("<h1>") == 1
+    assert f'<link rel="canonical" href="{product.url}">' in html
+    for _, url in product.links:
+        assert f'href="{url}"' in html
+    assert f"youtube-nocookie.com/embed/{product.videos[0][0]}" in html
+    assert html.count("<figure>") == len(product.screenshots)
+    assert all(f"watch?v={vid}" in html for vid, _ in product.shorts)
+    assert re.search(r'<img [^>]*width="\d+" height="\d+"', html)
+    app = next(g for g in graph_of(html) if g["@type"] == "SoftwareApplication")
+    assert app["name"] == product.name
+    assert app["sameAs"] == [url for _, url in product.links]
+
+
+def test_the_metatrader_index_lists_every_product_by_section():
+    mt = build.load_metatrader()
+
+    html = build.render_metatrader_index(mt, BUILT)
+
+    assert '<link rel="canonical" href="https://psyb0t.github.io/metatrader/">' in html
+    for product in mt.products:
+        assert f'href="{product.url}"' in html
+    for section in mt.sections:
+        assert f'id="{section["id"]}"' in html
+    collection = next(g for g in graph_of(html) if g["@type"] == "CollectionPage")
+    assert collection["mainEntity"]["numberOfItems"] == len(mt.products)
+
+
+def test_home_sitemap_and_llms_txt_point_at_the_metatrader_pages():
+    mt = build.load_metatrader()
+    categories = [FakeCategory("Trading", repos(1))]
+
+    home = build.render_page([], categories, {}, [], BUILT, mt=mt)
+    _, root = build.render_sitemaps([], BUILT, mt=mt)
+    text = build.render_llms(categories, {}, [], [], mt=mt)
+
+    assert 'id="metatrader"' in home
+    assert "<loc>https://psyb0t.github.io/metatrader/</loc>" in root
+    for product in mt.products:
+        assert f"<loc>{product.url}</loc>" in root
+        assert f"]({product.url})" in text
+    assert build.render_home_metatrader(None) == ""
+
+
+def test_a_category_page_shows_its_see_also_links():
+    categories = [FakeCategory("Trading", repos(1))]
+    cfg = config(Trading="trading")
+    cfg["categories"]["Trading"]["see_also"] = [["MetaTrader tools", "https://psyb0t.github.io/metatrader/"]]
+    pages = build.plan_pages(categories, cfg)
+
+    html = build.render_list_page(pages.categories["Trading"], pages, {}, BUILT)
+
+    assert 'See also: <a href="https://psyb0t.github.io/metatrader/">MetaTrader tools</a>' in html

@@ -86,6 +86,36 @@ h3 { font-size: 1.15rem; margin: 0; }
 #intro > p:first-child { margin-top: 2rem; }
 #related { margin-top: 1rem; }
 
+/* MetaTrader product pages */
+img { max-width: 100%; height: auto; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0; }
+.chips span {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--surface1);
+  border-radius: 999px;
+  color: var(--mauve);
+  font-size: 0.85rem;
+}
+.card .chips { flex: none; margin: 0.4rem 0 0; }
+.product .shot { display: block; margin: -1rem -1rem 0.75rem; }
+.product .shot img { display: block; border-radius: 8px 8px 0 0; aspect-ratio: 16 / 9; object-fit: cover; }
+.get a { color: var(--yellow); border-color: var(--yellow); }
+.video { position: relative; aspect-ratio: 16 / 9; margin: 1.5rem 0; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; }
+.features { padding-left: 1.2rem; }
+.features li { margin: 0.4rem 0; }
+.features strong { color: var(--heading); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+.gallery figure { margin: 0; }
+.gallery img { display: block; border: 1px solid var(--surface1); border-radius: 6px; }
+.gallery figcaption { color: var(--overlay); font-size: 0.85rem; margin-top: 0.35rem; }
+.videos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
+.videos a { display: block; color: var(--text); font-size: 0.9rem; }
+.videos img { display: block; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin-bottom: 0.35rem; }
+.shorts { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+.shorts img { aspect-ratio: 9 / 16; }
+#metatrader p { color: var(--subtext); }
+
 footer { margin-top: 3rem; padding-bottom: 2rem; color: var(--overlay); font-size: 0.9rem; border-top: 1px solid var(--surface0); }
 
 @media (max-width: 30rem) {
