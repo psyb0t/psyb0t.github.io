@@ -5,8 +5,20 @@
   "channel": "https://www.youtube.com/@psyb0t0010",
   "profile": "https://www.mql5.com/en/users/syprian",
   "sections": [
-    {"id": "market", "title": "On the MQL5 Market", "kinds": ["market"]},
-    {"id": "codebase", "title": "Libraries and scripts on the MQL5 CodeBase", "kinds": ["codebase"]}
+    {
+      "id": "market",
+      "title": "On the MQL5 Market",
+      "kinds": [
+        "market"
+      ]
+    },
+    {
+      "id": "codebase",
+      "title": "Libraries and scripts on the MQL5 CodeBase",
+      "kinds": [
+        "codebase"
+      ]
+    }
   ],
   "products": [
     {
@@ -16,19 +28,43 @@
       "kind": "Indicator",
       "price": "Free",
       "links": [
-        ["MT5", "https://www.mql5.com/en/market/product/203076"],
-        ["MT4", "https://www.mql5.com/en/market/product/203387"]
+        [
+          "MT5",
+          "https://www.mql5.com/en/market/product/203076"
+        ],
+        [
+          "MT4",
+          "https://www.mql5.com/en/market/product/203387"
+        ]
       ],
       "description": "Multi Timeframe Indicator Suite, a free MT5 and MT4 indicator by Ciprian Mandache: higher timeframe Ichimoku, VWAP, zones and oscillators on one chart.",
       "summary": "Moving averages, bands, Ichimoku, VWAP, oscillators and price structure from higher timeframes on the chart you trade, each calculated on its own timeframe.",
       "lead": "An H4 Ichimoku cloud, daily support and resistance zones and a quad stochastic can sit on one M15 chart, each calculated on its own timeframe, so you see the bigger picture without switching charts. Oscillators go into docks at the bottom of the main chart instead of subwindows.",
       "features": [
-        ["Any timeframe per entry", "Each indicator has its own timeframe, settings and colors, and the same indicator can be added more than once."],
-        ["Docks inside the chart", "Oscillators stack at the bottom of the main window in an area you size, and the candles stay above them."],
-        ["Anchored VWAP", "Anchored to the day, week, month, quarter, year or a date and time you type, with optional bands at one and two standard deviations."],
-        ["Price structure", "Market structure (BOS and CHoCH), order blocks, fair value gaps, swings, Fibonacci levels, support and resistance zones and supply and demand zones, each on its own timeframe."],
-        ["Trend strip", "Turns green or red where enough of eight methods agree: structure, MA stack, Donchian, ADX, Supertrend, Parabolic SAR, Ichimoku and VWAP."],
-        ["Presets", "Built-in layouts such as Ichimoku Trend, Scalper, Swing and Donchian Quad Stoch Stack, plus your own, shared by every chart."]
+        [
+          "Any timeframe per entry",
+          "Each indicator has its own timeframe, settings and colors, and the same indicator can be added more than once."
+        ],
+        [
+          "Docks inside the chart",
+          "Oscillators stack at the bottom of the main window in an area you size, and the candles stay above them."
+        ],
+        [
+          "Anchored VWAP",
+          "Anchored to the day, week, month, quarter, year or a date and time you type, with optional bands at one and two standard deviations."
+        ],
+        [
+          "Price structure",
+          "Market structure (BOS and CHoCH), order blocks, fair value gaps, swings, Fibonacci levels, support and resistance zones and supply and demand zones, each on its own timeframe."
+        ],
+        [
+          "Trend strip",
+          "Turns green or red where enough of eight methods agree: structure, MA stack, Donchian, ADX, Supertrend, Parabolic SAR, Ichimoku and VWAP."
+        ],
+        [
+          "Presets",
+          "Built-in layouts such as Ichimoku Trend, Scalper, Swing and Donchian Quad Stoch Stack, plus your own, shared by every chart."
+        ]
       ],
       "included": "SMA, EMA, WMA, HMA, DEMA, TEMA and an MA ribbon; Bollinger Bands, Keltner Channels and Donchian Channels; Supertrend, Parabolic SAR, Ichimoku and ADX; RSI, Stochastic, quad stochastic, Stochastic RSI, MACD, CCI and Williams %R; ATR; anchored VWAP, MFI, OBV and tick volume.",
       "steps": [
@@ -42,19 +78,43 @@
         "It does not open or manage trades and sends no alerts. Multi Timeframe Signal Workshop adds signals and alerts on the same indicators."
       ],
       "guides": [
-        ["User guide", "https://www.mql5.com/en/blogs/post/779070"]
+        [
+          "User guide",
+          "https://www.mql5.com/en/blogs/post/779070"
+        ]
       ],
       "videos": [
-        ["U-WqOGKK8Zk", "Multi Timeframe Indicator Suite for MT5 and MT4: full tutorial"]
+        [
+          "U-WqOGKK8Zk",
+          "Multi Timeframe Indicator Suite for MT5 and MT4: full tutorial"
+        ]
       ],
       "shorts": [],
       "screenshots": [
-        ["01-overview-xauusd-h1.webp", "Gold H1 chart with a higher timeframe Ichimoku cloud, moving averages and three oscillator docks under the candles"],
-        ["02-order-blocks-eurchf-d1.webp", "Order blocks drawn as boxes on a EURCHF daily chart"],
-        ["04-supply-demand-eurchf-d1.webp", "Supply and demand zones with their strength on a EURCHF daily chart"],
-        ["05-trend-strip-eurchf-d1.webp", "The trend strip dock turning green and red under a EURCHF daily chart"],
-        ["07-ichimoku-trend-btcusd-h1.webp", "The Ichimoku Trend preset on a Bitcoin H1 chart"],
-        ["08-vwap-week-bands-btcusd-h4.webp", "Weekly anchored VWAP with standard deviation bands on a Bitcoin H4 chart"]
+        [
+          "01-overview-xauusd-h1.webp",
+          "Gold H1 chart with a higher timeframe Ichimoku cloud, moving averages and three oscillator docks under the candles"
+        ],
+        [
+          "02-order-blocks-eurchf-d1.webp",
+          "Order blocks drawn as boxes on a EURCHF daily chart"
+        ],
+        [
+          "04-supply-demand-eurchf-d1.webp",
+          "Supply and demand zones with their strength on a EURCHF daily chart"
+        ],
+        [
+          "05-trend-strip-eurchf-d1.webp",
+          "The trend strip dock turning green and red under a EURCHF daily chart"
+        ],
+        [
+          "07-ichimoku-trend-btcusd-h1.webp",
+          "The Ichimoku Trend preset on a Bitcoin H1 chart"
+        ],
+        [
+          "08-vwap-week-bands-btcusd-h4.webp",
+          "Weekly anchored VWAP with standard deviation bands on a Bitcoin H4 chart"
+        ]
       ]
     },
     {
@@ -64,19 +124,43 @@
       "kind": "Indicator",
       "price": "Free",
       "links": [
-        ["MT5", "https://www.mql5.com/en/market/product/207714"],
-        ["MT4", "https://www.mql5.com/en/market/product/207716"]
+        [
+          "MT5",
+          "https://www.mql5.com/en/market/product/207714"
+        ],
+        [
+          "MT4",
+          "https://www.mql5.com/en/market/product/207716"
+        ]
       ],
       "description": "Multi Timeframe Signal Workshop, a free MT5 and MT4 signal indicator by Ciprian Mandache: build signals from any timeframe, see them on the chart, get alerts.",
       "summary": "Build buy and sell signals from indicators on any timeframe, see every bar where one fired, and get an alert when a new one fires.",
       "lead": "You make a signal in one of two ways: put it together from conditions in the condition editor, such as \"H4 RSI oversold\" and \"price above the daily EMA 200\", or write it as a rule in a text file, such as H4.rsi.is_oversold(30) and D1.ema200.is_above. Each firing is drawn on the chart with the zones, lines and indicator values it read.",
       "features": [
-        ["Conditions or rules", "Pick a timeframe, an indicator with its own settings and what to test: oversold, a cross, a divergence, price inside a zone, a line above another. Join conditions as all of these, any of these or at least a number of them, or write the rule as text with and, or, not, math and functions such as within_bars and cross_above."],
-        ["Any timeframe in one signal", "One condition can read H4, the next D1 and another the chart's own timeframe."],
-        ["Marked on the chart", "Every firing gets an arrow with the signal's name, plus what held: a dot where lines crossed, a line between a divergence's pivots, the zone or level it read."],
-        ["Indicators drawn for you", "The indicators a signal names are drawn over the candles or in docks under them, with nothing else to install."],
-        ["Alerts", "A new firing alerts through the Alert window, a sound, a push notification or an email."],
-        ["Signals as text files", "Save a signal as a plain text file, edit it in any text editor, and load it on another chart or terminal. Charts reload a changed file within seconds."]
+        [
+          "Conditions or rules",
+          "Pick a timeframe, an indicator with its own settings and what to test: oversold, a cross, a divergence, price inside a zone, a line above another. Join conditions as all of these, any of these or at least a number of them, or write the rule as text with and, or, not, math and functions such as within_bars and cross_above."
+        ],
+        [
+          "Any timeframe in one signal",
+          "One condition can read H4, the next D1 and another the chart's own timeframe."
+        ],
+        [
+          "Marked on the chart",
+          "Every firing gets an arrow with the signal's name, plus what held: a dot where lines crossed, a line between a divergence's pivots, the zone or level it read."
+        ],
+        [
+          "Indicators drawn for you",
+          "The indicators a signal names are drawn over the candles or in docks under them, with nothing else to install."
+        ],
+        [
+          "Alerts",
+          "A new firing alerts through the Alert window, a sound, a push notification or an email."
+        ],
+        [
+          "Signals as text files",
+          "Save a signal as a plain text file, edit it in any text editor, and load it on another chart or terminal. Charts reload a changed file within seconds."
+        ]
       ],
       "included": "Price, SMA and EMA; Bollinger Bands with the squeeze, Keltner and Donchian Channels; Supertrend, Parabolic SAR, Ichimoku, ADX and an eight-method trend vote; market structure, order blocks, fair value gaps, swings, Fibonacci levels, support and resistance, supply and demand; RSI, Stochastic, quad stochastic, Stochastic RSI, MACD, CCI, Williams %R and MFI with regular and hidden divergences; ATR, tick volume and OBV.",
       "steps": [
@@ -90,29 +174,80 @@
         "It does not open or manage trades."
       ],
       "guides": [
-        ["User guide", "https://www.mql5.com/en/blogs/post/779985"],
-        ["Rule language and indicator reference", "https://www.mql5.com/en/blogs/post/779986"]
+        [
+          "User guide",
+          "https://www.mql5.com/en/blogs/post/779985"
+        ],
+        [
+          "Rule language and indicator reference",
+          "https://www.mql5.com/en/blogs/post/779986"
+        ]
       ],
       "videos": [
-        ["ZDXKUbAn4cI", "Free buy and sell signal indicator for MT5 and MT4 with alerts: full tutorial"],
-        ["i5lHA5d0JRE", "How to create custom indicator alerts in MT5 and MT4"]
+        [
+          "ZDXKUbAn4cI",
+          "Free buy and sell signal indicator for MT5 and MT4 with alerts: full tutorial"
+        ],
+        [
+          "i5lHA5d0JRE",
+          "How to create custom indicator alerts in MT5 and MT4"
+        ]
       ],
       "shorts": [
-        ["j5MAkFSlQys", "RSI alert"],
-        ["oiCMdnuOqzA", "Connors RSI 2 dip"],
-        ["eIqMQAOXIng", "Turtle breakout"],
-        ["gxVX6d-pe98", "MACD crossover above the 200 EMA"],
-        ["OH5spNbxmAA", "Golden cross of the 50 and 200 SMA"],
-        ["z3y1a6mnmY4", "Bollinger Band squeeze breakout"],
-        ["QmPKeBh88-Q", "Supertrend flip with the 200 EMA"],
-        ["QAGFN727WS8", "Ichimoku TK cross above the cloud"]
+        [
+          "j5MAkFSlQys",
+          "RSI alert"
+        ],
+        [
+          "oiCMdnuOqzA",
+          "Connors RSI 2 dip"
+        ],
+        [
+          "eIqMQAOXIng",
+          "Turtle breakout"
+        ],
+        [
+          "gxVX6d-pe98",
+          "MACD crossover above the 200 EMA"
+        ],
+        [
+          "OH5spNbxmAA",
+          "Golden cross of the 50 and 200 SMA"
+        ],
+        [
+          "z3y1a6mnmY4",
+          "Bollinger Band squeeze breakout"
+        ],
+        [
+          "QmPKeBh88-Q",
+          "Supertrend flip with the 200 EMA"
+        ],
+        [
+          "QAGFN727WS8",
+          "Ichimoku TK cross above the cloud"
+        ]
       ],
       "screenshots": [
-        ["01-signals-btcusd-h1.webp", "Signal arrows with their names on a Bitcoin H1 chart"],
-        ["02-group-editor-btcusd-h1.webp", "The condition editor joining conditions in a group"],
-        ["03-resistance-rejection-btcusd-h1.webp", "A resistance rejection signal drawn with the zone it read"],
-        ["07-signal-file-btcusd-h1.webp", "A signal saved as a text file next to the chart"],
-        ["08-alert-settings-btcusd-h1.webp", "Alert settings for the Alert window, sound, push and email"]
+        [
+          "01-signals-btcusd-h1.webp",
+          "Signal arrows with their names on a Bitcoin H1 chart"
+        ],
+        [
+          "02-group-editor-btcusd-h1.webp",
+          "The condition editor joining conditions in a group"
+        ],
+        [
+          "03-resistance-rejection-btcusd-h1.webp",
+          "A resistance rejection signal drawn with the zone it read"
+        ],
+        [
+          "07-signal-file-btcusd-h1.webp",
+          "A signal saved as a text file next to the chart"
+        ],
+        [
+          "08-alert-settings-btcusd-h1.webp",
+          "Alert settings for the Alert window, sound, push and email"
+        ]
       ]
     },
     {
@@ -122,19 +257,43 @@
       "kind": "Indicator",
       "price": "Paid",
       "links": [
-        ["MT5", "https://www.mql5.com/en/market/product/210286"],
-        ["MT4", "https://www.mql5.com/en/market/product/210295"]
+        [
+          "MT5",
+          "https://www.mql5.com/en/market/product/210286"
+        ],
+        [
+          "MT4",
+          "https://www.mql5.com/en/market/product/210295"
+        ]
       ],
       "description": "Market Scanner Workshop, an MT5 and MT4 signal scanner by Ciprian Mandache: check your signals on many symbols at once and list where they fire now.",
       "summary": "Checks your signals on many symbols at once and lists the ones where a signal fires right now, with alerts when a new one starts.",
       "lead": "It uses the same signal files as Multi Timeframe Signal Workshop: build a signal from conditions in the editor, or write it as a rule in a text file. The scanner checks each signal on every symbol you pick, each time its timeframe closes a bar, and shows the hits in one table.",
       "features": [
-        ["Buckets", "A bucket is a name, the symbols it follows and up to 20 signals, such as Swing setups on ten pairs or RSI extremes on a hundred symbols. Make as many as you like."],
-        ["One table of hits", "Each row is a symbol where a signal fires, with the bucket, the broker's group, the firing signals with a bullish or bearish arrow, and since which bar. Sort, filter, and click a symbol to open its chart."],
-        ["Symbols from the broker's list", "The symbol picker shows your broker's groups as a tree with a search box. Pick a whole group, leave single symbols out or take every symbol."],
-        ["Any timeframe in one signal", "One condition can read M5, the next H1 and another D1."],
-        ["Alerts", "A signal that starts firing alerts through the Alert window, a sound, a push notification or an email, naming the symbol, the signal and the bucket."],
-        ["Plain files", "Each signal is a text file and each bucket a small JSON file. Edit them in any text editor and the scanner picks up the change within seconds."]
+        [
+          "Buckets",
+          "A bucket is a name, the symbols it follows and up to 20 signals, such as Swing setups on ten pairs or RSI extremes on a hundred symbols. Make as many as you like."
+        ],
+        [
+          "One table of hits",
+          "Each row is a symbol where a signal fires, with the bucket, the broker's group, the firing signals with a bullish or bearish arrow, and since which bar. Sort, filter, and click a symbol to open its chart."
+        ],
+        [
+          "Symbols from the broker's list",
+          "The symbol picker shows your broker's groups as a tree with a search box. Pick a whole group, leave single symbols out or take every symbol."
+        ],
+        [
+          "Any timeframe in one signal",
+          "One condition can read M5, the next H1 and another D1."
+        ],
+        [
+          "Alerts",
+          "A signal that starts firing alerts through the Alert window, a sound, a push notification or an email, naming the symbol, the signal and the bucket."
+        ],
+        [
+          "Plain files",
+          "Each signal is a text file and each bucket a small JSON file. Edit them in any text editor and the scanner picks up the change within seconds."
+        ]
       ],
       "included": "The same indicators as Multi Timeframe Signal Workshop: moving averages, bands and channels, Supertrend, Parabolic SAR, Ichimoku, ADX, the trend vote, market structure, order blocks, fair value gaps, swings, Fibonacci, support and resistance, supply and demand, oscillators with divergences, ATR, tick volume and OBV.",
       "steps": [
@@ -148,20 +307,47 @@
         "It does not open or manage trades."
       ],
       "guides": [
-        ["User guide", "https://www.mql5.com/en/blogs/post/781588"],
-        ["Scan examples and bucket files", "https://www.mql5.com/en/blogs/post/781589"],
-        ["Rule language and indicator reference", "https://www.mql5.com/en/blogs/post/779986"]
+        [
+          "User guide",
+          "https://www.mql5.com/en/blogs/post/781588"
+        ],
+        [
+          "Scan examples and bucket files",
+          "https://www.mql5.com/en/blogs/post/781589"
+        ],
+        [
+          "Rule language and indicator reference",
+          "https://www.mql5.com/en/blogs/post/779986"
+        ]
       ],
       "videos": [
-        ["nZBGVRwlCh0", "Market Scanner Workshop for MT5 and MT4: full tutorial"]
+        [
+          "nZBGVRwlCh0",
+          "Market Scanner Workshop for MT5 and MT4: full tutorial"
+        ]
       ],
       "shorts": [],
       "screenshots": [
-        ["01-scanner-table-rsi-extremes.webp", "The scanner table listing symbols where an RSI signal fires"],
-        ["06-bucket-hits-bullish-bearish.webp", "Bucket hits with bullish and bearish arrows"],
-        ["03-symbol-picker-broker-groups.webp", "The symbol picker showing the broker's groups as a tree"],
-        ["05-signal-two-timeframes.webp", "A signal that reads two timeframes"],
-        ["08-signal-file-notepad.webp", "A signal file open in Notepad"]
+        [
+          "01-scanner-table-rsi-extremes.webp",
+          "The scanner table listing symbols where an RSI signal fires"
+        ],
+        [
+          "06-bucket-hits-bullish-bearish.webp",
+          "Bucket hits with bullish and bearish arrows"
+        ],
+        [
+          "03-symbol-picker-broker-groups.webp",
+          "The symbol picker showing the broker's groups as a tree"
+        ],
+        [
+          "05-signal-two-timeframes.webp",
+          "A signal that reads two timeframes"
+        ],
+        [
+          "08-signal-file-notepad.webp",
+          "A signal file open in Notepad"
+        ]
       ]
     },
     {
@@ -171,19 +357,43 @@
       "kind": "Expert advisor",
       "price": "Free",
       "links": [
-        ["MT5", "https://www.mql5.com/en/market/product/211385"],
-        ["MT4", "https://www.mql5.com/en/market/product/211386"]
+        [
+          "MT5",
+          "https://www.mql5.com/en/market/product/211385"
+        ],
+        [
+          "MT4",
+          "https://www.mql5.com/en/market/product/211386"
+        ]
       ],
       "description": "Recurring Buy DCA, a free MT5 and MT4 expert advisor by Ciprian Mandache: buy an index, stock or any symbol on a schedule, with optional buy conditions.",
       "summary": "Buys an index, a stock or any symbol you want to hold on a daily, weekly or monthly schedule, optionally only when the price is where you want it.",
       "lead": "It is dollar-cost averaging with no grid and no martingale: one buy per period, the same money or the same lots each time, and it never buys more because the price fell. Each buy can wait for a condition such as RSI under 30, price under a moving average or the VWAP, a fall of a set percent, or the VIX over a level.",
       "features": [
-        ["Schedule", "Pick the days, the buy time and what happens to a buy missed while the terminal was off. A weekly plan can buy every 2 to 8 weeks."],
-        ["Same money or same lots", "With the same money each buy, a lower price buys more lots. Lots round down to the broker's lot step, never up."],
-        ["Buy conditions", "RSI over or under a level, price above or below an SMA, price under the daily, weekly or monthly VWAP, a down candle, a move of a set percent, or another symbol such as a VIX CFD over or under a level."],
-        ["Exits", "A maximum hold in days, an RSI or SMA exit on completed candles, or both."],
-        ["Limits and margin close", "Caps on open positions and total lots, margin level and equity floors that stop buying, and a margin close that closes the plan's own buys, least profitable first, until the margin level recovers."],
-        ["Panel and alerts", "The next buy with the margin it needs, each open buy, the average cost line, profit and loss, swap, buy-now and close buttons, and an alert for each scheduled buy."]
+        [
+          "Schedule",
+          "Pick the days, the buy time and what happens to a buy missed while the terminal was off. A weekly plan can buy every 2 to 8 weeks."
+        ],
+        [
+          "Same money or same lots",
+          "With the same money each buy, a lower price buys more lots. Lots round down to the broker's lot step, never up."
+        ],
+        [
+          "Buy conditions",
+          "RSI over or under a level, price above or below an SMA, price under the daily, weekly or monthly VWAP, a down candle, a move of a set percent, or another symbol such as a VIX CFD over or under a level."
+        ],
+        [
+          "Exits",
+          "A maximum hold in days, an RSI or SMA exit on completed candles, or both."
+        ],
+        [
+          "Limits and margin close",
+          "Caps on open positions and total lots, margin level and equity floors that stop buying, and a margin close that closes the plan's own buys, least profitable first, until the margin level recovers."
+        ],
+        [
+          "Panel and alerts",
+          "The next buy with the margin it needs, each open buy, the average cost line, profit and loss, swap, buy-now and close buttons, and an alert for each scheduled buy."
+        ]
       ],
       "included": "",
       "steps": [
@@ -197,20 +407,44 @@
         "Holding CFD positions costs swap every night, and the panel shows it."
       ],
       "guides": [
-        ["User guide", "https://www.mql5.com/en/blogs/post/782113"],
-        ["Troubleshooting and input reference", "https://www.mql5.com/en/blogs/post/782114"]
+        [
+          "User guide",
+          "https://www.mql5.com/en/blogs/post/782113"
+        ],
+        [
+          "Troubleshooting and input reference",
+          "https://www.mql5.com/en/blogs/post/782114"
+        ]
       ],
       "videos": [
-        ["ydFNbKU0zl0", "Recurring Buy DCA for MT5 and MT4: free scheduled buying expert advisor"]
+        [
+          "ydFNbKU0zl0",
+          "Recurring Buy DCA for MT5 and MT4: free scheduled buying expert advisor"
+        ]
       ],
       "shorts": [
-        ["o25eZdVeafc", "RSI dip buying"]
+        [
+          "o25eZdVeafc",
+          "RSI dip buying"
+        ]
       ],
       "screenshots": [
-        ["01-replay-buys.webp", "Scheduled buys replayed in the Strategy Tester"],
-        ["02-replay-rsi-condition.webp", "Buys that waited for RSI under a level"],
-        ["03-panel-plan.webp", "The panel with the next buy, open buys and the margin each needs"],
-        ["06-condition-inputs.webp", "The buy condition inputs"]
+        [
+          "01-replay-buys.webp",
+          "Scheduled buys replayed in the Strategy Tester"
+        ],
+        [
+          "02-replay-rsi-condition.webp",
+          "Buys that waited for RSI under a level"
+        ],
+        [
+          "03-panel-plan.webp",
+          "The panel with the next buy, open buys and the margin each needs"
+        ],
+        [
+          "06-condition-inputs.webp",
+          "The buy condition inputs"
+        ]
       ]
     },
     {
@@ -220,18 +454,39 @@
       "kind": "Utility",
       "price": "Free",
       "links": [
-        ["MT5", "https://www.mql5.com/en/market/product/212266"],
-        ["MT4", "https://www.mql5.com/en/market/product/212267"]
+        [
+          "MT5",
+          "https://www.mql5.com/en/market/product/212266"
+        ],
+        [
+          "MT4",
+          "https://www.mql5.com/en/market/product/212267"
+        ]
       ],
       "description": "Entry Ladder Risk Calculator, a free MT5 and MT4 position size calculator by Ciprian Mandache: split a trade into up to 16 entries within your risk.",
       "summary": "A position size calculator and trade panel that splits one manual trade into up to 16 entries with one shared Stop Loss, sized to your risk.",
       "lead": "Set Max Risk % of equity, the number of entries and the spacing between them. It calculates the lot size so that, if every entry fills and the price reaches the Stop Loss, the estimated loss stays within your risk.",
       "features": [
-        ["Lot size calculator", "Lots for every entry from Max Risk % and the Stop Loss, using the broker's own profit calculation, rounded down to the lot step."],
-        ["Scale in", "Market opens the first entry now and places the rest as limit orders. Planned places every entry as a pending order around a price you choose."],
-        ["Lines you drag", "Drag an entry to move only that one, the Stop Loss to change the lots, or the Take Profit to change the target."],
-        ["The trade before you click", "Average price, total lots, the loss at the Stop Loss, the win at the Take Profit and the margin level with every entry open."],
-        ["Managing the basket", "Every order carries the same Stop Loss and Take Profit. Move to Breakeven and Close Basket, and entries that did not fill are cancelled when the trade exits."]
+        [
+          "Lot size calculator",
+          "Lots for every entry from Max Risk % and the Stop Loss, using the broker's own profit calculation, rounded down to the lot step."
+        ],
+        [
+          "Scale in",
+          "Market opens the first entry now and places the rest as limit orders. Planned places every entry as a pending order around a price you choose."
+        ],
+        [
+          "Lines you drag",
+          "Drag an entry to move only that one, the Stop Loss to change the lots, or the Take Profit to change the target."
+        ],
+        [
+          "The trade before you click",
+          "Average price, total lots, the loss at the Stop Loss, the win at the Take Profit and the margin level with every entry open."
+        ],
+        [
+          "Managing the basket",
+          "Every order carries the same Stop Loss and Take Profit. Move to Breakeven and Close Basket, and entries that did not fill are cancelled when the trade exits."
+        ]
       ],
       "included": "",
       "steps": [
@@ -245,19 +500,48 @@
         "One basket per account and symbol in a terminal."
       ],
       "guides": [
-        ["User guide", "https://www.mql5.com/en/blogs/post/782462"],
-        ["Messages and what to do", "https://www.mql5.com/en/blogs/post/782463"]
+        [
+          "User guide",
+          "https://www.mql5.com/en/blogs/post/782462"
+        ],
+        [
+          "Messages and what to do",
+          "https://www.mql5.com/en/blogs/post/782463"
+        ]
       ],
       "videos": [
-        ["f5TDH-WnRGU", "Entry Ladder Risk Calculator for MT5 and MT4: free position size calculator"]
+        [
+          "f5TDH-WnRGU",
+          "Entry Ladder Risk Calculator for MT5 and MT4: free position size calculator"
+        ]
       ],
-      "shorts": [],
+      "shorts": [
+        [
+          "SoQDgfx4qg8",
+          "Buying a dip in steps"
+        ]
+      ],
       "screenshots": [
-        ["01-ladder-preview.webp", "A long ladder preview with entries, Stop Loss and Take Profit lines"],
-        ["02-planned-ladder-moved.webp", "A planned ladder moved to a new price"],
-        ["03-stop-moved-lots-shrink.webp", "Moving the Stop Loss shrinks the lots to keep the risk"],
-        ["06-market-basket-live.webp", "A live basket after the market entry"],
-        ["08-breakeven.webp", "The basket after Move to Breakeven"]
+        [
+          "01-ladder-preview.webp",
+          "A long ladder preview with entries, Stop Loss and Take Profit lines"
+        ],
+        [
+          "02-planned-ladder-moved.webp",
+          "A planned ladder moved to a new price"
+        ],
+        [
+          "03-stop-moved-lots-shrink.webp",
+          "Moving the Stop Loss shrinks the lots to keep the risk"
+        ],
+        [
+          "06-market-basket-live.webp",
+          "A live basket after the market entry"
+        ],
+        [
+          "08-breakeven.webp",
+          "The basket after Move to Breakeven"
+        ]
       ]
     },
     {
@@ -267,17 +551,35 @@
       "kind": "Library",
       "price": "Free",
       "links": [
-        ["MT5", "https://www.mql5.com/en/code/80299"],
-        ["MT4", "https://www.mql5.com/en/code/80303"]
+        [
+          "MT5",
+          "https://www.mql5.com/en/code/80299"
+        ],
+        [
+          "MT4",
+          "https://www.mql5.com/en/code/80303"
+        ]
       ],
       "description": "Hotkeys, a free MQL5 and MQL4 library by Ciprian Mandache: keyboard shortcuts for your expert or indicator, set by the user as text in the inputs.",
       "summary": "Keyboard shortcuts for your expert or indicator. The user types each shortcut in the inputs, and OnChartEvent gets back the action that was pressed.",
       "lead": "One include file with no other dependencies. The user sets each shortcut as text, such as Shift+B or Ctrl+Shift+1. A shortcut that cannot work is refused when the program starts, with the reason, so the user never presses a key that does nothing.",
       "features": [
-        ["Shortcuts as inputs", "\"Shift+B\", \"ctrl + shift + 1\" or just \"B\", in any case and with any spaces. Empty or \"none\" switches a shortcut off."],
-        ["Exact modifiers", "Shift+B fires only on Shift+B, never on a plain B, so typing on the chart does not open a trade by accident."],
-        ["One press, one action", "Auto-repeat from a held key is ignored, and no key can fire two actions."],
-        ["Clear errors", "Every call that can fail returns an error code with a reason you can show the user. The library never prints anything itself."]
+        [
+          "Shortcuts as inputs",
+          "\"Shift+B\", \"ctrl + shift + 1\" or just \"B\", in any case and with any spaces. Empty or \"none\" switches a shortcut off."
+        ],
+        [
+          "Exact modifiers",
+          "Shift+B fires only on Shift+B, never on a plain B, so typing on the chart does not open a trade by accident."
+        ],
+        [
+          "One press, one action",
+          "Auto-repeat from a held key is ignored, and no key can fire two actions."
+        ],
+        [
+          "Clear errors",
+          "Every call that can fail returns an error code with a reason you can show the user. The library never prints anything itself."
+        ]
       ],
       "included": "",
       "steps": [],
@@ -286,7 +588,10 @@
       "videos": [],
       "shorts": [],
       "screenshots": [
-        ["hotkeys-output.webp", "Hotkeys example output in the Experts tab"]
+        [
+          "hotkeys-output.webp",
+          "Hotkeys example output in the Experts tab"
+        ]
       ]
     },
     {
@@ -296,17 +601,35 @@
       "kind": "Script",
       "price": "Free",
       "links": [
-        ["MT5", "https://www.mql5.com/en/code/80075"],
-        ["MT4", "https://www.mql5.com/en/code/80267"]
+        [
+          "MT5",
+          "https://www.mql5.com/en/code/80075"
+        ],
+        [
+          "MT4",
+          "https://www.mql5.com/en/code/80267"
+        ]
       ],
       "description": "CustomStopOut, a free MT5 and MT4 script by Ciprian Mandache: your own margin call and stop-out levels, closing the worst order first before the broker does.",
       "summary": "Your own margin call and stop-out levels on top of the broker's. Below your level it closes the worst order first, then checks again.",
       "lead": "A broker's stop-out at 20% or 50% often comes too late. Attach the script to any chart and it checks the account every half second. Below your margin call level it alerts you; below your stop-out level it closes the open order with the worst result, reads the margin level again, and closes the next one only if the level is still too low.",
       "features": [
-        ["Worst order first", "The order closed first is the one with the lowest net result, profit plus swap plus commission."],
-        ["Closes no more than it needs", "After each close it reads the margin level again."],
-        ["Alerts", "One margin call alert per fall, and one alert per close with the ticket, symbol, lots, result and margin level before and after."],
-        ["Filters", "All symbols or the chart symbol only, any magic number or one. Pending orders are never touched."]
+        [
+          "Worst order first",
+          "The order closed first is the one with the lowest net result, profit plus swap plus commission."
+        ],
+        [
+          "Closes no more than it needs",
+          "After each close it reads the margin level again."
+        ],
+        [
+          "Alerts",
+          "One margin call alert per fall, and one alert per close with the ticket, symbol, lots, result and margin level before and after."
+        ],
+        [
+          "Filters",
+          "All symbols or the chart symbol only, any magic number or one. Pending orders are never touched."
+        ]
       ],
       "included": "",
       "steps": [],
@@ -315,7 +638,10 @@
       "videos": [],
       "shorts": [],
       "screenshots": [
-        ["customstopout-close.webp", "CustomStopOut alerts after closing the worst order"]
+        [
+          "customstopout-close.webp",
+          "CustomStopOut alerts after closing the worst order"
+        ]
       ]
     },
     {
@@ -325,16 +651,31 @@
       "kind": "Script",
       "price": "Free",
       "links": [
-        ["MT5", "https://www.mql5.com/en/code/80111"],
-        ["MT4", "https://www.mql5.com/en/code/80268"]
+        [
+          "MT5",
+          "https://www.mql5.com/en/code/80111"
+        ],
+        [
+          "MT4",
+          "https://www.mql5.com/en/code/80268"
+        ]
       ],
       "description": "Backtest Data Preflight, a free MT5 and MT4 script by Ciprian Mandache: see what bar history the terminal has for a symbol before you backtest.",
       "summary": "Shows what bar history the terminal can read for a symbol, timeframe and date range, so you know what a backtest will run on.",
       "lead": "Run it before a backtest to see whether the broker returned bars near the dates you asked for. The report lists the bar count, the first and last opens, how far they are from the dates you asked for, and the gaps between bars.",
       "features": [
-        ["Any symbol and range", "The chart symbol and timeframe, or another symbol from Market Watch, between two dates in broker server time. Left at zero, it checks the last 30 days."],
-        ["Gaps", "A gap is a pair of opens farther apart than the timeframe, so weekends, holidays and missing history show up."],
-        ["Edge offsets", "How far the first and last bars are from the requested dates, which shows when the terminal never received the early history."]
+        [
+          "Any symbol and range",
+          "The chart symbol and timeframe, or another symbol from Market Watch, between two dates in broker server time. Left at zero, it checks the last 30 days."
+        ],
+        [
+          "Gaps",
+          "A gap is a pair of opens farther apart than the timeframe, so weekends, holidays and missing history show up."
+        ],
+        [
+          "Edge offsets",
+          "How far the first and last bars are from the requested dates, which shows when the terminal never received the early history."
+        ]
       ],
       "included": "",
       "steps": [],
@@ -343,7 +684,10 @@
       "videos": [],
       "shorts": [],
       "screenshots": [
-        ["backtest-data-preflight.webp", "A bar history report in the Experts tab"]
+        [
+          "backtest-data-preflight.webp",
+          "A bar history report in the Experts tab"
+        ]
       ]
     },
     {
@@ -353,15 +697,27 @@
       "kind": "Library",
       "price": "Free",
       "links": [
-        ["MT4", "https://www.mql5.com/en/code/80266"]
+        [
+          "MT4",
+          "https://www.mql5.com/en/code/80266"
+        ]
       ],
       "description": "StrictJson, a free MQL4 JSON library by Ciprian Mandache: read and write JSON that follows RFC 8259 exactly, with errors that name the line and column.",
       "summary": "Reads and writes JSON in MQL4: save settings and state to a file, read what a WebRequest returns, or build the JSON you send.",
       "lead": "One include file with no other dependencies. It follows RFC 8259, the JSON standard, exactly: text that is not valid JSON is refused with the line and column of the mistake, numbers come back exactly as they went in, and files are read and written as UTF-8.",
       "features": [
-        ["Paths", "Read a value by its key, its position in a list, or a path such as \"panel.theme\" or \"days.0\"."],
-        ["Defaults for missing keys", "A key an older file does not have keeps its default, so a saved format can grow without breaking."],
-        ["Compact or indented", "Write a document on one line or indented."]
+        [
+          "Paths",
+          "Read a value by its key, its position in a list, or a path such as \"panel.theme\" or \"days.0\"."
+        ],
+        [
+          "Defaults for missing keys",
+          "A key an older file does not have keeps its default, so a saved format can grow without breaking."
+        ],
+        [
+          "Compact or indented",
+          "Write a document on one line or indented."
+        ]
       ],
       "included": "",
       "steps": [],
@@ -370,7 +726,52 @@
       "videos": [],
       "shorts": [],
       "screenshots": [
-        ["strictjson-output.webp", "StrictJson example output in the Experts tab"]
+        [
+          "strictjson-output.webp",
+          "StrictJson example output in the Experts tab"
+        ]
+      ]
+    },
+    {
+      "slug": "aes-hmac",
+      "name": "AesHmac",
+      "channel": "codebase",
+      "kind": "Library",
+      "price": "Free",
+      "links": [
+        [
+          "MT5",
+          "https://www.mql5.com/en/code/80338"
+        ]
+      ],
+      "description": "AesHmac, a free MQL5 encryption library by Ciprian Mandache: AES-256 with a tamper check and keys from a password, checked against NIST and RFC test vectors.",
+      "summary": "Encrypts texts and bytes in MQL5 so only a program with the same key can read them: an API token in a settings file, or a message two of your programs pass through a file.",
+      "lead": "One include file with no other dependencies, built on the terminal's own CryptEncode. Each message carries a tag, so a wrong key, one changed character or text that was never sealed is refused with an error code instead of being decrypted into garbage.",
+      "features": [
+        [
+          "Tamper check",
+          "An HMAC-SHA256 tag over the nonce and the encrypted text is checked before anything is decrypted."
+        ],
+        [
+          "Keys from a password",
+          "PBKDF2-HMAC-SHA256 turns a password into a key, 10000 rounds by default."
+        ],
+        [
+          "Checked against the standards",
+          "Official NIST SP 800-38A, RFC 4231 and RFC 7914 test vectors, and a message sealed in Python opens in MQL5 and the other way round."
+        ]
+      ],
+      "included": "",
+      "steps": [],
+      "notes": [],
+      "guides": [],
+      "videos": [],
+      "shorts": [],
+      "screenshots": [
+        [
+          "aeshmac-output.webp",
+          "AesHmac example output in the Experts tab"
+        ]
       ]
     }
   ],
@@ -379,7 +780,10 @@
       "name": "mt5-httpapi",
       "url": "https://github.com/psyb0t/mt5-httpapi",
       "text": "MetaTrader 5 in a Windows VM in Docker, driven over REST and MCP: trade, pull bars with server-side technical analysis, run Strategy Tester backtests, compile MQL5 and deploy experts onto charts.",
-      "video": ["YW4gz6PIJWg", "mt5-httpapi: MetaTrader 5 over HTTP, from Docker to your first trade"]
+      "video": [
+        "YW4gz6PIJWg",
+        "mt5-httpapi: MetaTrader 5 over HTTP, from Docker to your first trade"
+      ]
     },
     {
       "name": "docker-mql-compiler",
