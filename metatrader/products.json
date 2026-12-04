@@ -545,6 +545,106 @@
       ]
     },
     {
+      "slug": "etoro-copier",
+      "name": "eToro Trade Copier",
+      "channel": "market",
+      "kind": "Utility",
+      "price": "Paid",
+      "links": [
+        [
+          "MT5",
+          "https://www.mql5.com/en/market/product/213823"
+        ],
+        [
+          "MT4",
+          "https://www.mql5.com/en/market/product/213834"
+        ]
+      ],
+      "description": "eToro Trade Copier, an MT5 and MT4 expert by Ciprian Mandache: copy your MetaTrader positions to your own eToro account through eToro's API.",
+      "summary": "Copies the positions of your MetaTrader account to your own eToro account, through eToro's public API and your own API keys. Open a trade on MetaTrader and the copy opens on eToro within seconds.",
+      "lead": "Open a trade by hand or with any expert and the copy opens on eToro; close it and the copy closes. Each copy follows a rule you set per symbol: which sides, how big, how much leverage, and whether the eToro copy closes with the trade or stays.",
+      "features": [
+        [
+          "Copies every position on a listed symbol",
+          "Whoever opened it: you, another expert, any magic number."
+        ],
+        [
+          "Closes and stops follow MetaTrader",
+          "Close 60% of a position and 60% of the copy closes. Move the stop loss or take profit and the copy's stops move to the same percent distance from its open price."
+        ],
+        [
+          "A rule per copy",
+          "Buys, sells or both. Close with MetaTrader, or keep the copy on eToro after the trade closes. One symbol can have several copies, such as BTCUSD to BTC that follows the trade and BTCUSD to SPY5.L that buys 10 USD and keeps it."
+        ],
+        [
+          "Sizes in proportion or fixed",
+          "A position worth 1% of your MetaTrader balance opens about 1% of your eToro balance, times a factor you set, or every copy opens a fixed amount in US dollars."
+        ],
+        [
+          "Leverage within your limit",
+          "It uses the lowest leverage eToro allows that fits your eToro cash, never above the rule's maximum."
+        ],
+        [
+          "Your eToro account on the chart",
+          "Equity, cash, invested money, profit, and every open eToro position with its stops and the MetaTrader position it copies."
+        ],
+        [
+          "Remembers every copy",
+          "After a restart, closes still reach eToro, and an order is never sent twice."
+        ]
+      ],
+      "included": "",
+      "steps": [
+        "In Tools > Options > Expert Advisors, tick Allow WebRequest and add public-api.etoro.com.",
+        "On eToro, make API keys with the Write permission under Settings > Trading > API Key Management.",
+        "Attach the expert to a chart, open Settings and press Import keys. The keys are stored encrypted and the key file is deleted.",
+        "Press + Copy, pick the MetaTrader symbol and the eToro instrument, set the rule, and switch copying on."
+      ],
+      "notes": [
+        "It runs on a live chart only. The Strategy Tester cannot reach eToro, so there it copies nothing.",
+        "Pending orders are not copied. eToro's prices and fills differ from your broker's, so start on your eToro demo account.",
+        "It is not made by or affiliated with eToro."
+      ],
+      "guides": [],
+      "videos": [
+        [
+          "m5XU1DmbgUM",
+          "eToro Trade Copier: Copy MetaTrader 4 and 5 Trades to eToro"
+        ]
+      ],
+      "shorts": [],
+      "screenshots": [
+        [
+          "01-copies-and-rules.webp",
+          "Open copies on eToro next to the MetaTrader positions they follow, with the copy rules"
+        ],
+        [
+          "02-stops-copied.webp",
+          "Stop loss and take profit copied to eToro at the same percent distance"
+        ],
+        [
+          "03-keep-on-etoro.webp",
+          "A copy rule set to keep the eToro copy after the MetaTrader trade closes"
+        ],
+        [
+          "04-copy-rule.webp",
+          "A copy rule: sides, size, leverage and whether the copy closes with the trade"
+        ],
+        [
+          "05-pick-symbols.webp",
+          "Picking the MetaTrader symbol and the eToro instrument"
+        ],
+        [
+          "06-keys-and-account.webp",
+          "Importing the eToro API keys and the account they belong to"
+        ],
+        [
+          "07-options.webp",
+          "The expert options"
+        ]
+      ]
+    },
+    {
       "slug": "hotkeys",
       "name": "Hotkeys",
       "channel": "codebase",
