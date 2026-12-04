@@ -549,7 +549,7 @@ def list_values(
         "canonical": esc(url),
         "json_ld": json_ld_text,
         "breadcrumb": render_breadcrumb(trail),
-        "byline": byline or f'Open source projects by <a href="{SITE_URL}">{esc(BYLINE)}</a>.',
+        "byline": byline or "Open source projects.",
         "built": built.strftime("%Y-%m-%d %H:%M UTC"),
         "built_iso": built.isoformat(),
     }
@@ -856,7 +856,7 @@ def render_metatrader_index(mt: MetaTrader, built: dt.datetime, images: Path = M
         dump_json_ld([*person_and_site(), collection, breadcrumbs(trail)]),
         trail,
         built,
-        byline=f'MetaTrader 5 and MetaTrader 4 tools by <a href="{SITE_URL}">{esc(BYLINE)}</a>.',
+        byline="MetaTrader 5 and MetaTrader 4 tools.",
     )
     values |= {"intro": f"<p>{esc(mt.intro)}</p>", "body": body, "related": ""}
     return fill(LIST_TEMPLATE, values)
@@ -939,10 +939,7 @@ def render_product_page(
         dump_json_ld([*person_and_site(), page, software_json(product, images), breadcrumbs(trail)]),
         trail,
         built,
-        byline=(
-            f"{esc(product.kind)} for {esc(product.platforms.replace('MT', 'MetaTrader '))} by "
-            f'<a href="{SITE_URL}">{esc(BYLINE)}</a>.'
-        ),
+        byline=f"{esc(product.kind)} for {esc(product.platforms.replace('MT', 'MetaTrader '))}.",
     )
     values |= {"intro": "", "body": "".join(parts), "related": related}
     return fill(LIST_TEMPLATE, values)
