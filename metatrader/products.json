@@ -605,7 +605,12 @@
         "Pending orders are not copied. eToro's prices and fills differ from your broker's, so start on your eToro demo account.",
         "It is not made by or affiliated with eToro."
       ],
-      "guides": [],
+      "guides": [
+        [
+          "User guide",
+          "https://www.mql5.com/en/blogs/post/783066"
+        ]
+      ],
       "videos": [
         [
           "m5XU1DmbgUM",
