@@ -878,6 +878,60 @@
           "AesHmac example output in the Experts tab"
         ]
       ]
+    },
+    {
+      "slug": "post-quantum-crypto",
+      "name": "PostQuantumCrypto",
+      "channel": "codebase",
+      "kind": "Library",
+      "price": "Free",
+      "links": [
+        [
+          "MT5",
+          "https://www.mql5.com/en/code/80561"
+        ],
+        [
+          "MT4",
+          "https://www.mql5.com/en/code/80562"
+        ]
+      ],
+      "description": "PostQuantumCrypto, a free MQL5 and MQL4 library by Ciprian Mandache: ML-KEM (Kyber) and ML-DSA (Dilithium) post-quantum keys and signatures, no DLL.",
+      "summary": "The NIST post-quantum standards in plain MQL with no DLL: ML-KEM to agree on a secret key, ML-DSA to sign and verify, and the SHA-3 and SHAKE functions they are built on.",
+      "lead": "RSA and elliptic-curve keys can be broken by a large enough quantum computer; these replace them. Sign the trade signals one program sends another so a copier only acts on signals that are really yours, check that a licence or settings file was not edited, or agree on a key with a server and then encrypt with AES.",
+      "features": [
+        [
+          "ML-KEM (FIPS 203)",
+          "ML-KEM-512, 768 and 1024: key pairs, encapsulation and decapsulation, with both key checks of FIPS 203 on every key."
+        ],
+        [
+          "ML-DSA (FIPS 204)",
+          "ML-DSA-44, 65 and 87: key pairs, signing with an optional context label, and verification. Signing is deterministic by default."
+        ],
+        [
+          "SHA-3 and SHAKE",
+          "SHA3-224 to SHA3-512, SHAKE128 and SHAKE256, one-shot or fed in pieces, and Keccak-256 as Ethereum uses it."
+        ],
+        [
+          "Checked byte for byte",
+          "1,965 published test cases from NIST and Google's Wycheproof, and keys, ciphertexts and signatures identical to OpenSSL's and Go's from the same seeds."
+        ],
+        [
+          "Fast",
+          "An ML-KEM-768 key exchange takes about 0.15 ms and an ML-DSA-65 signature about 0.5 ms in the run in the picture."
+        ]
+      ],
+      "included": "",
+      "steps": [],
+      "notes": [],
+      "guides": [],
+      "videos": [],
+      "shorts": [],
+      "screenshots": [
+        [
+          "postquantumcrypto-output.webp",
+          "PostQuantumCrypto example output in the Experts tab"
+        ]
+      ]
     }
   ],
   "tools": [
