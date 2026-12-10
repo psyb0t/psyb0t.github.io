@@ -650,6 +650,106 @@
       ]
     },
     {
+      "slug": "ml-market-range-forecaster",
+      "name": "ML Market Range Forecaster",
+      "channel": "market",
+      "kind": "Indicator",
+      "price": "Free",
+      "links": [
+        [
+          "MT5",
+          "https://www.mql5.com/en/market/product/215542"
+        ]
+      ],
+      "description": "ML Market Range Forecaster, a free MT5 indicator by Ciprian Mandache: a machine learning model forecasts how wide the next hour, 4 hours and day will range.",
+      "summary": "A machine learning model forecasts how wide a range price is likely to cover over the next hour, 4 hours and day: the distance from the window's high to its low, not which way price goes.",
+      "lead": "At every 15-minute close it gives each window a likely range, which the real range ends above about half the time, and a 90% limit, which the range stayed under about 9 times in 10 in the model's tests. Use it to size a stop, a target or a position to the hours ahead.",
+      "features": [
+        [
+          "Forecast boxes",
+          "A solid box for the likely range and a dotted one for the 90% limit, centered on the last close. M1 to H1 show all three windows, H2 to H4 the 4 hours and the day, H6 to D1 the day."
+        ],
+        [
+          "ATR or pips",
+          "Distances in multiples of the 15-minute ATR (Average True Range, 14 bars), in pips, or both."
+        ],
+        [
+          "Earlier forecasts",
+          "Boxes behind the candles, green when a finished window's range fit inside its limit and red when it went past, and a strip under the candles with each range against its forecast."
+        ],
+        [
+          "Panel",
+          "The forecasts in numbers and the broker clock in use."
+        ],
+        [
+          "For Expert Advisors",
+          "The six distances and the ATR in the Data Window, readable with iCustom."
+        ],
+        [
+          "Runs offline",
+          "The model is built into the indicator, so it needs no internet connection and no other program."
+        ]
+      ],
+      "included": "",
+      "steps": [
+        "Attach the indicator to an MT5 chart. In the Navigator it is MLMarketRangeForecaster.",
+        "On Auto it finds your broker's server clock from the FX weekends, or asks you to pick it in Broker server clock."
+      ],
+      "notes": [
+        "The numbers are ranges, up plus down, not distances from your entry. It does not say which way to trade.",
+        "A wrong broker clock gives wrong forecasts without any error.",
+        "Windows that cross a weekend were never tested; the panel marks them. News can break the limit.",
+        "MetaTrader 5 only: the model is an ONNX file, which MetaTrader 4 cannot run."
+      ],
+      "guides": [
+        [
+          "User guide",
+          "https://www.mql5.com/en/blogs/post/784016"
+        ],
+        [
+          "How the model was trained and tested",
+          "https://www.mql5.com/en/blogs/post/784015"
+        ]
+      ],
+      "videos": [
+        [
+          "KysRDxf37CY",
+          "Machine Learning Market Range Forecaster MT5: Free Volatility Indicator"
+        ]
+      ],
+      "shorts": [],
+      "screenshots": [
+        [
+          "01-forecast-boxes.webp",
+          "The hour, 4-hour and day forecast boxes right of the last candle, earlier 4-hour boxes behind the candles and the dock below"
+        ],
+        [
+          "02-tester-replay.webp",
+          "A Strategy Tester replay: finished hour windows behind the candles, green where the range stayed inside the limit and red where it went past"
+        ],
+        [
+          "03-four-hour-forecast.webp",
+          "The 4-hour forecast: a solid box for the likely range and a dotted box for the 90% limit, centered on the close"
+        ],
+        [
+          "04-atr-and-pips.webp",
+          "The panel with every distance in ATR and in pips"
+        ],
+        [
+          "05-earlier-forecasts.webp",
+          "Earlier 4-hour forecasts behind the candles, most green and two red"
+        ],
+        [
+          "06-dock.webp",
+          "The dock: the range of each finished window against its likely range and 90% limit"
+        ],
+        [
+          "07-broker-clock.webp",
+          "The clock line with the broker clock found from the FX weekends"
+        ]
+      ]
+    },
+    {
       "slug": "hotkeys",
       "name": "Hotkeys",
       "channel": "codebase",
