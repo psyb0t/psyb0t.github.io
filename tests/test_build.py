@@ -481,6 +481,11 @@ def test_home_sitemap_and_llms_txt_point_at_the_metatrader_pages():
     text = build.render_llms(categories, {}, [], [], mt=mt)
 
     assert 'id="metatrader"' in home
+    for product in mt.products:
+        if product.channel != "market":
+            continue
+        for label, url in product.links:
+            assert f' <a href="{url}">{label}</a>' in home
     assert "<loc>https://psyb0t.github.io/metatrader/</loc>" in root
     for product in mt.products:
         assert f"<loc>{product.url}</loc>" in root

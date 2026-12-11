@@ -949,7 +949,9 @@ def render_home_metatrader(mt: MetaTrader | None) -> str:
     if mt is None:
         return ""
     items = "".join(
-        f'<li><a href="{esc(p.url)}">{esc(p.name)}</a> <span class="count">{esc(p.price.lower())}</span></li>'
+        f'<li><a href="{esc(p.url)}">{esc(p.name)}</a> <span class="count">{esc(p.price.lower())}</span>'
+        + "".join(f' <a href="{esc(url)}">{esc(label)}</a>' for label, url in p.links)
+        + "</li>"
         for p in mt.products
         if p.channel == "market"
     )
