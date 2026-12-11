@@ -53,6 +53,7 @@ USER_AGENT = "psyb0t.github.io-build"
 # The root sitemap lists this page, and the sitemap index points at it plus
 # every project docs site that serves its own sitemap.
 LLMS_TXT = "llms.txt"
+LLMS_FULL_TXT = "llms-full.txt"
 SUMMARY = (
     "Docker images, MCP servers, MetaTrader and IBKR APIs, AI agent tooling and Go "
     "libraries I actually run. Every public repo, sorted by category."
@@ -995,6 +996,40 @@ def render_sitemaps(
     return index, root
 
 
+def llms_header(lead: str) -> list[str]:
+    """The opening every llms file shares: the name, the summary, the lead and the links."""
+    return [
+        f"# {PERSON['name']} ({PERSON['handle']})",
+        "",
+        f"> {SUMMARY}",
+        "",
+        lead,
+        "",
+        "## Links",
+        "",
+        *(f"- [{label}]({url})" for label, url in LINKS),
+    ]
+
+
+def repo_line(repo: Any, extras: dict[str, Extras], have_llms: set[str]) -> str:
+    """One repository as a Markdown list item, with its docs site and llms.txt when it has them."""
+    notes = ["Fork."] if getattr(repo, "is_fork", False) else []
+    notes += [repo.description.strip()] if repo.description else []
+    extra = extras.get(repo.name)
+    if extra and extra.has_pages:
+        notes.append(f"Docs: {docs_url(repo.name)}")
+        if f"{docs_url(repo.name)}{LLMS_TXT}" in have_llms:
+            notes.append(f"llms.txt: {docs_url(repo.name)}{LLMS_TXT}")
+    note = " ".join(n if n.endswith(".") else f"{n}." for n in notes)
+    return f"- [{repo.name}]({repo.url})" + (f": {note}" if note else "")
+
+
+def product_line(product: Product) -> str:
+    stores = ", ".join(f"{label}: {url}" for label, url in product.links)
+    kind = f"{product.price} {product.kind.lower()}"
+    return f"- [{product.name}]({product.url}): {kind}. {product.summary} {stores}."
+
+
 def render_llms(
     categories: list[Any],
     extras: dict[str, Extras],
@@ -1003,45 +1038,113 @@ def render_llms(
     pages: Pages = NO_PAGES,
     mt: MetaTrader | None = None,
 ) -> str:
-    """The llms.txt index: who I am, where to find me, and every project by category."""
-    have_llms = set(doc_llms)
-    lines = [
-        f"# {PERSON['name']} ({PERSON['handle']})",
-        "",
-        f"> {SUMMARY}",
-        "",
-        f"Every public repository I maintain on github.com/{USER}; listed forks say so. "
-        "Each entry links the "
-        "repository; projects with a documentation site also link it, and its own llms.txt "
-        "when it has one.",
-        "",
-        "## Links",
-        "",
-        *(f"- [{label}]({url})" for label, url in LINKS),
-    ]
-    if posts:
-        lines += ["", "## Latest blog posts", ""]
-        lines += [f"- [{p.title}]({p.url}): {p.published.isoformat()}" for p in posts]
+    """The llms.txt index: who I am, where to find me, and a link to every page.
+
+    Repositories with a category page are reached through it; the full list of
+    every repository and product is llms-full.txt.
+    """
+    paged = {r.name for p in pages.all() for r in p.repos}
+    lines = llms_header(
+        f"Every public repository I maintain on github.com/{USER}, sorted by category, and my "
+        f"MetaTrader tools on the MQL5 Market and CodeBase. The whole site as one text file, "
+        f"every project and product in full: {SITE_URL}{LLMS_FULL_TXT}"
+    )
+    if mt is not None:
+        lines += ["", "## MetaTrader products", "", f"{mt.intro} Overview: {MT_URL}", ""]
+        lines += [product_line(p) for p in mt.products]
     if pages.all():
         lines += ["", "## Project pages", ""]
         lines += [f"- [{p.title}]({p.url}): {p.description}" for p in pages.all()]
+    have_llms = set(doc_llms)
+    for category in categories:
+        unpaged = [r for r in category.repos if r.name not in paged]
+        if not unpaged:
+            continue
+        lines += ["", f"## {category.title}", ""]
+        lines += [repo_line(r, extras, have_llms) for r in unpaged]
+    if posts:
+        lines += ["", "## Latest blog posts", ""]
+        lines += [f"- [{p.title}]({p.url}): {p.published.isoformat()}" for p in posts]
+    full = f"- [llms-full.txt]({SITE_URL}{LLMS_FULL_TXT}): every project and product in full"
+    lines += ["", "## Optional", "", full]
+    lines += [f"- [{url.removeprefix(SITE_URL).split('/')[0]} llms.txt]({url})" for url in sorted(have_llms)]
+    return "\n".join(lines) + "\n"
+
+
+def product_section(product: Product) -> list[str]:
+    """One MetaTrader product in full, for llms-full.txt."""
+    lines = [
+        f"### {product.name}",
+        "",
+        f"{product.price} {product.kind.lower()} for {product.platforms}. Page: {product.url}",
+        "",
+        product.summary,
+        "",
+        product.lead,
+    ]
+    if product.features:
+        lines += ["", "Features:", ""]
+        lines += [f"- {name}: {text}" for name, text in product.features]
+    if product.included:
+        lines += ["", f"Included: {product.included}"]
+    if product.steps:
+        lines += ["", "Getting started:", ""]
+        lines += [f"{n}. {step}" for n, step in enumerate(product.steps, start=1)]
+    if product.notes:
+        lines += ["", "Good to know:", ""]
+        lines += [f"- {note}" for note in product.notes]
+    where = "MQL5 Market" if product.channel == "market" else "MQL5 CodeBase"
+    lines += ["", f"On the {where}:", ""]
+    lines += [f"- [{label}]({url})" for label, url in product.links]
+    if product.guides:
+        lines += ["", "Guides:", ""]
+        lines += [f"- [{title}]({url})" for title, url in product.guides]
+    videos = product.videos + product.shorts
+    if videos:
+        lines += ["", "Videos:", ""]
+        lines += [f"- [{title}]({youtube_watch(vid)})" for vid, title in videos]
+    return lines
+
+
+def render_llms_full(
+    categories: list[Any],
+    extras: dict[str, Extras],
+    posts: list[Post],
+    doc_llms: list[str],
+    pages: Pages = NO_PAGES,
+    mt: MetaTrader | None = None,
+) -> str:
+    """llms-full.txt: the whole site as one text file, every product and repository in full."""
+    lines = llms_header(
+        f"The whole of {SITE_URL} as one text file: my MetaTrader tools in full, then every "
+        f"public repository I maintain on github.com/{USER} by category. The short index is "
+        f"{SITE_URL}{LLMS_TXT}"
+    )
     if mt is not None:
-        lines += ["", "## MetaTrader products", "", f"{mt.intro} Overview: {MT_URL}", ""]
-        for p in mt.products:
-            stores = ", ".join(f"{label}: {url}" for label, url in p.links)
-            lines.append(f"- [{p.name}]({p.url}): {p.price} {p.kind.lower()}. {p.summary} {stores}.")
+        lines += ["", "## MetaTrader products", "", mt.intro, "", f"Overview: {MT_URL}"]
+        for section in mt.sections:
+            members = [p for p in mt.products if p.channel in section["kinds"]]
+            if not members:
+                continue
+            lines += ["", f"## {section['title']}"]
+            for product in members:
+                lines += ["", *product_section(product)]
+        if mt.tools:
+            lines += ["", "## MetaTrader tools on GitHub", ""]
+            for tool in mt.tools:
+                video = f" Video: {youtube_watch(tool.video[0])}" if tool.video else ""
+                lines.append(f"- [{tool.name}]({tool.url}): {tool.text}{video}")
+    page_of = {r.name: p for p in pages.all() for r in p.repos}
+    have_llms = set(doc_llms)
     for category in categories:
         lines += ["", f"## {category.title}", ""]
-        for repo in category.repos:
-            notes = ["Fork."] if getattr(repo, "is_fork", False) else []
-            notes += [repo.description.strip()] if repo.description else []
-            extra = extras.get(repo.name)
-            if extra and extra.has_pages:
-                notes.append(f"Docs: {docs_url(repo.name)}")
-                if f"{docs_url(repo.name)}{LLMS_TXT}" in have_llms:
-                    notes.append(f"llms.txt: {docs_url(repo.name)}{LLMS_TXT}")
-            note = " ".join(n if n.endswith(".") else f"{n}." for n in notes)
-            lines.append(f"- [{repo.name}]({repo.url})" + (f": {note}" if note else ""))
+        page = next((page_of[r.name] for r in category.repos if r.name in page_of), None)
+        if page is not None:
+            lines += [f"{page.description} Page: {page.url}", ""]
+        lines += [repo_line(r, extras, have_llms) for r in category.repos]
+    if posts:
+        lines += ["", "## Latest blog posts", ""]
+        lines += [f"- [{p.title}]({p.url}): {p.published.isoformat()}" for p in posts]
     return "\n".join(lines) + "\n"
 
 
@@ -1077,6 +1180,9 @@ def build(update: ModuleType, out: Path) -> None:
     (out / SITEMAP_ROOT).write_text(root, encoding="utf-8")
     (out / "robots.txt").write_text(robots_txt(), encoding="utf-8")
     (out / LLMS_TXT).write_text(render_llms(categories, extras, posts, doc_llms, pages, mt), encoding="utf-8")
+    (out / LLMS_FULL_TXT).write_text(
+        render_llms_full(categories, extras, posts, doc_llms, pages, mt), encoding="utf-8"
+    )
     projects = out / PROJECTS_DIR
     projects.mkdir()
     (projects / "index.html").write_text(render_projects_index(pages, built), encoding="utf-8")

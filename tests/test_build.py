@@ -189,6 +189,46 @@ def test_llms_txt_lists_links_posts_and_every_project_with_its_docs():
     assert "- [bare](https://github.com/psyb0t/bare)\n" in text
 
 
+def test_llms_txt_links_the_full_file_and_leaves_paged_repos_to_their_page():
+    bare = FakeRepo("bare", description="")
+    categories = [FakeCategory("Trading", repos(2)), FakeCategory("Other", [bare])]
+    pages = build.plan_pages(categories, config(Trading="trading"))
+    doc_llms = ["https://psyb0t.github.io/mt5-httpapi/llms.txt"]
+
+    text = build.render_llms(categories, {}, [], doc_llms, pages)
+
+    assert "https://psyb0t.github.io/llms-full.txt" in text
+    assert "- [Trading page](https://psyb0t.github.io/projects/trading/)" in text
+    assert "## Trading\n" not in text
+    assert "- [bare](https://github.com/psyb0t/bare)\n" in text
+    optional = text.split("## Optional", 1)[1]
+    assert "- [llms-full.txt](https://psyb0t.github.io/llms-full.txt)" in optional
+    assert "- [mt5-httpapi llms.txt](https://psyb0t.github.io/mt5-httpapi/llms.txt)" in optional
+
+
+def test_llms_full_txt_has_every_repo_and_every_product_in_full():
+    categories = [FakeCategory("Trading", repos(2))]
+    pages = build.plan_pages(categories, config(Trading="trading"))
+    mt = build.load_metatrader()
+
+    text = build.render_llms_full(categories, {}, [], [], pages, mt)
+
+    assert text.startswith("# Ciprian Mandache (psyb0t)\n\n> ")
+    assert "https://psyb0t.github.io/llms.txt" in text
+    for repo in categories[0].repos:
+        assert f"- [{repo.name}]({repo.url})" in text
+    for product in mt.products:
+        assert f"### {product.name}" in text
+        for label, url in product.links:
+            assert f"- [{label}]({url})" in text
+        for name, _ in product.features:
+            assert f"- {name}: " in text
+        for vid, _ in product.videos:
+            assert f"watch?v={vid}" in text
+    for tool in mt.tools:
+        assert f"- [{tool.name}]({tool.url})" in text
+
+
 def test_listed_forks_are_marked_on_the_page_and_in_llms_txt():
     fork = FakeRepo("go-workflows", description="Durable workflows", is_fork=True)
     categories = [FakeCategory("Go", [fork])]
