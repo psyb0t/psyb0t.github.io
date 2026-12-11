@@ -458,6 +458,18 @@ def test_a_product_page_has_its_store_links_video_gallery_and_software_json_ld()
     assert app["sameAs"] == [url for _, url in product.links]
 
 
+def test_the_store_buttons_say_what_the_reader_gets():
+    mt = build.load_metatrader()
+    free = next(p for p in mt.products if p.channel == "market" and p.price.lower() == "free")
+    paid = next(p for p in mt.products if p.channel == "market" and p.price.lower() != "free")
+    code = next(p for p in mt.products if p.channel != "market")
+
+    assert ">Get it free for MT5</a>" in build.render_store_links(free)
+    assert ">Get it for MT5</a>" in build.render_store_links(paid)
+    assert f">Get the code for {code.links[0][0]}</a>" in build.render_store_links(code)
+    assert "on the MQL5 Market" in build.render_store_links(free)
+
+
 def test_the_metatrader_index_lists_every_product_by_section():
     mt = build.load_metatrader()
 

@@ -736,11 +736,20 @@ def render_img(product: Product, file: str, alt: str, images: Path, lazy: bool =
     )
 
 
+def store_button_text(product: Product, label: str) -> str:
+    """The button text: what the reader gets and for which platform."""
+    if product.channel != "market":
+        return f"Get the code for {label}"
+    if product.price.lower() == "free":
+        return f"Get it free for {label}"
+    return f"Get it for {label}"
+
+
 def render_store_links(product: Product) -> str:
     where = "MQL5 Market" if product.channel == "market" else "MQL5 CodeBase"
     return "".join(
         f'<li><a href="{esc(url)}" aria-label="{esc(product.name)} for {esc(label)} on the {where}">'
-        f"{esc(label)} on the {where}</a></li>"
+        f"{esc(store_button_text(product, label))}</a></li>"
         for label, url in product.links
     )
 
